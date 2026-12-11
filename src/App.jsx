@@ -16,7 +16,7 @@ import './styles/variables.css';
 import csvFormRaw from './data/form.csv?raw';
 import csvCargaRaw from './data/Carga_Académica.csv?raw';
 
-const SEMESTRE_ENCUESTAS = '2025-II';
+const SEMESTRES_ENCUESTAS = ['2025-II', '2026-II'];
 
 // ---------- Utilidades ----------
 
@@ -52,7 +52,7 @@ const parsearFormCSV = (texto) =>
         .filter(
             (asignacion) =>
                 asignacion.DOCENTE &&
-                asignacion.SEMESTRE === SEMESTRE_ENCUESTAS
+                SEMESTRES_ENCUESTAS.includes(asignacion.SEMESTRE)
         );
 
 // Fichas: Carga_Académica.csv (SEMESTRE, CICLO, CURSO, DOCENTE, LINK, PDF).
@@ -336,6 +336,9 @@ function Contenido() {
 
     const encuestasDocente =
         indiceEncuestas.get(normalizar(docenteActivo)) ?? [];
+    const semestresDocente = [
+        ...new Set(encuestasDocente.map((curso) => curso.SEMESTRE))
+    ].sort();
     const fichasDocente =
         indiceFichas.get(normalizar(docenteActivo)) ?? [];
 
@@ -345,6 +348,7 @@ function Contenido() {
                 nombreDocente={docenteActivo}
                 totalCursosEncuesta={encuestasDocente.length}
                 totalFichas={fichasDocente.length}
+                semestresEncuesta={semestresDocente}
                 alSeleccionarOpcion={manejarSeleccionOpcion}
                 alCerrarSesion={reiniciarSesion}
             />

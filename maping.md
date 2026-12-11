@@ -2,12 +2,12 @@
 
 ## Archivos principales
 
-- `src/App.jsx`: valida el docente usando ambos CSV; filtra encuestas a `2025-II` y controla menú, encuestas y fichas.
+- `src/App.jsx`: valida el docente usando ambos CSV; filtra encuestas a `2025-II` y `2026-II` y controla menú, encuestas y fichas.
 - `src/components/EncuestasDocente.jsx`: presenta asignaciones y estado de respuestas.
 - `src/components/FichasLlenado.jsx`: presenta enlaces a Sheets y PDFs.
 - `src/utils/encuestasApi.js`: consulta el Apps Script por JSONP, normaliza el resultado y mantiene una caché de sesión de dos minutos.
 - `src/utils/encuestas.js`: normalización de texto, claves curso/semestre, orden y creación de enlaces de formularios.
-- `src/data/form.csv`: asignaciones y enlaces de encuestas; la app solo carga el semestre `2025-II`.
+- `src/data/form.csv`: asignaciones y enlaces de encuestas; la app solo carga los semestres `2025-II` y `2026-II`.
 - `src/data/Carga_Académica.csv`: asignaciones y enlaces de las fichas de llenado.
 - `apps-script/Code.gs`: consulta las pestañas del archivo de Drive y responde coincidencias con curso, semestre y docente.
 

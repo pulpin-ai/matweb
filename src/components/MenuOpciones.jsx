@@ -39,17 +39,29 @@ function IconoFichas() {
     );
 }
 
+function formatearSemestres(semestres = []) {
+    const lista = semestres.filter(Boolean);
+
+    if (lista.length === 0) return 'los semestres asignados';
+    if (lista.length === 1) return lista[0];
+    if (lista.length === 2) return `${lista[0]} y ${lista[1]}`;
+
+    return `${lista.slice(0, -1).join(', ')} y ${lista[lista.length - 1]}`;
+}
+
 function MenuOpciones({
     nombreDocente,
     totalCursosEncuesta = 0,
     totalFichas = 0,
+    semestresEncuesta = [],
     alSeleccionarOpcion,
     alCerrarSesion
 }) {
+    const etiquetaSemestres = formatearSemestres(semestresEncuesta);
     const etiquetaEncuestas =
         totalCursosEncuesta === 1
-            ? '1 curso · 2025-II'
-            : `${totalCursosEncuesta} cursos · 2025-II`;
+            ? `1 curso · ${etiquetaSemestres}`
+            : `${totalCursosEncuesta} cursos · ${etiquetaSemestres}`;
     const etiquetaFichas =
         totalFichas === 1 ? '1 ficha disponible' : `${totalFichas} fichas disponibles`;
 
@@ -59,7 +71,7 @@ function MenuOpciones({
             icono: <IconoEncuesta />,
             titulo: 'Encuesta de satisfacción',
             meta: etiquetaEncuestas,
-            descripcion: 'Responder los formularios asignados del semestre 2025-II'
+            descripcion: `Responder los formularios asignados de ${etiquetaSemestres}`
         },
         {
             id: 'fichas',

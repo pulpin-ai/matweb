@@ -84,4 +84,4 @@ y volver a publicar la carpeta `dist`.
 
 ## Datos que usa MatWeb
 
-La hoja es la fuente para verificar qué cursos ya tienen respuesta. `src/data/form.csv` proporciona las asignaciones de encuestas de `2025-II`; `src/data/Carga_Académica.csv` proporciona las fichas y sus enlaces de Sheets y PDF.
+La hoja es la fuente para verificar qué cursos ya tienen respuesta. `src/data/form.csv` proporciona las asignaciones de encuestas de `2025-II` y `2026-II`; `src/data/Carga_Académica.csv` proporciona las fichas y sus enlaces de Sheets y PDF.
